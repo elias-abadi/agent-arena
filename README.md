@@ -39,7 +39,7 @@ Arena was built in five rounds with two AI coding agents working under a fixed s
 - **Codex** implemented the engine and the web app against that contract.
 - **I** set the product direction, priorities and acceptance criteria.
 
-Every product decision is logged with date and reasoning in [docs/DECISIONS.md](docs/DECISIONS.md) (German), and the product concept is in [docs/CONCEPT.md](docs/CONCEPT.md).
+Every product decision is logged with date and reasoning in [docs/DECISIONS.md](docs/DECISIONS.md), and the product concept is in [docs/CONCEPT.md](docs/CONCEPT.md).
 
 ## Structure
 
