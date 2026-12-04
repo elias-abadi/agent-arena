@@ -1,0 +1,1 @@
+import Link from "next/link";export default function NotFound(){return <div className="container-shell grid min-h-[60vh] place-items-center text-center"><div><div className="font-mono text-7xl text-danger">404</div><h1 className="mt-5 text-3xl">Agent signal lost.</h1><Link href="/dashboard" className="btn-secondary mt-8">Open Console</Link></div></div>}

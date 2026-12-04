@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: #edf4ef;
+  background:
+    radial-gradient(circle at 75% 4%, rgba(82,232,232,.08), transparent 24rem),
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+    #050706;
+  background-size: auto, 48px 48px, 48px 48px, auto;
+}
+::selection { background: #c8ff3d; color: #050706; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #303a33; border-radius: 8px; }
+
+@layer components {
+  .container-shell { @apply mx-auto w-full max-w-[1440px] px-5 md:px-8; }
+  .panel { @apply border border-line bg-panel/90; }
+  .eyebrow { @apply font-mono text-[10px] uppercase tracking-[.24em] text-acid; }
+  .metric-label { @apply font-mono text-[10px] uppercase tracking-[.16em] text-muted; }
+  .btn-primary { @apply inline-flex items-center justify-center bg-acid px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-ink transition hover:bg-white; }
+  .btn-secondary { @apply inline-flex items-center justify-center border border-line px-5 py-3 font-mono text-xs uppercase tracking-wider text-white transition hover:border-acid hover:text-acid; }
+  .input { @apply border border-line bg-ink px-4 py-3 font-mono text-xs text-white outline-none transition placeholder:text-muted focus:border-acid; }
+  .status-dot { @apply inline-block h-1.5 w-1.5 rounded-full bg-acid shadow-[0_0_8px_#c8ff3d]; }
+  .scanline { position: relative; overflow: hidden; }
+  .scanline::after { content:""; pointer-events:none; position:absolute; inset:0; background:linear-gradient(transparent 50%,rgba(0,0,0,.08) 50%); background-size:100% 4px; }
+}

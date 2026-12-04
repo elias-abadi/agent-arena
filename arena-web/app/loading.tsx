@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="container-shell py-24"><div className="eyebrow animate-pulse">Synchronizing arena state…</div><div className="mt-8 h-64 animate-pulse border border-line bg-panel"/></div>}

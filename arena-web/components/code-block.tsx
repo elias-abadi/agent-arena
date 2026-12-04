@@ -1,0 +1,3 @@
+"use client";
+import { useState } from "react";
+export function CodeBlock({ children, label="shell" }: {children:string;label?:string}) { const [copied,setCopied]=useState(false); return <div className="border border-line bg-[#070a08]"><div className="flex items-center justify-between border-b border-line px-4 py-2"><span className="font-mono text-[10px] uppercase tracking-widest text-muted">{label}</span><button onClick={()=>{navigator.clipboard.writeText(children);setCopied(true);setTimeout(()=>setCopied(false),1200)}} className="font-mono text-[10px] uppercase text-acid">{copied?"Copied":"Copy"}</button></div><pre className="overflow-x-auto p-4 text-xs leading-6 text-cyan"><code>{children}</code></pre></div>; }

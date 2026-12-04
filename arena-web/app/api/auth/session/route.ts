@@ -1,0 +1,4 @@
+import {NextRequest,NextResponse} from "next/server";
+const base=process.env.NEXT_PUBLIC_API_BASE??"http://localhost:8000/v1";
+export async function POST(req:NextRequest){const body=await req.json();const action=body.action==="register"?"register":"login";const res=await fetch(`${base}/auth/${action}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:body.email,password:body.password})});const payload=await res.json();if(!res.ok)return NextResponse.json(payload,{status:res.status});const out=NextResponse.json({ok:true});out.cookies.set("arena_session",payload.token,{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",path:"/",maxAge:1209600});return out}
+export async function DELETE(){const out=NextResponse.json({ok:true});out.cookies.delete("arena_session");return out}
